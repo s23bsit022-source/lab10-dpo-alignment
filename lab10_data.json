@@ -3,7 +3,7 @@
     "title": "Lab 10: Direct Preference Optimization (DPO) Alignment Explorer",
     "model": "Qwen/Qwen2.5-0.5B",
     "dataset": "trl-lib/ultrafeedback_binarized",
-    "student_program": "BS IT - 8th Semester | University of Gwadar"
+    "student_program": "By Aaqib Ali | BS IT - 8th Semester | University of Gwadar"
   },
   "prompts": [
     {
