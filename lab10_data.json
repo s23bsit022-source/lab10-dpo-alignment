@@ -1,0 +1,552 @@
+{
+  "meta": {
+    "title": "Lab 10: Direct Preference Optimization (DPO) Alignment Explorer",
+    "model": "Qwen/Qwen2.5-0.5B",
+    "dataset": "trl-lib/ultrafeedback_binarized",
+    "student_program": "BS IT - 8th Semester | University of Gwadar"
+  },
+  "prompts": [
+    {
+      "id": "P1",
+      "task_type": "Explanation",
+      "prompt": "Explain how HTTPS keeps online banking safe to someone who does not work in IT. Use a simple real-world analogy and keep your answer under 120 words."
+    },
+    {
+      "id": "P2",
+      "task_type": "Advice",
+      "prompt": "I am a final-year computer science student preparing for technical job interviews in 4 weeks. Give me a practical, week-by-week preparation plan."
+    },
+    {
+      "id": "P3",
+      "task_type": "Summarisation",
+      "prompt": "Summarize the following paragraph into exactly 3 bullet points:\nCloud computing allows organizations to rent computing power, storage, and databases over the internet instead of buying and maintaining physical servers. This pay-as-you-go model reduces upfront hardware costs and lets businesses scale resources up or down within minutes as customer demand changes. However, companies must carefully manage cloud security configurations and monitor ongoing usage bills to avoid unexpected expenses."
+    },
+    {
+      "id": "P4",
+      "task_type": "Professional writing",
+      "prompt": "Write a polite, concise email to a university professor requesting a 3-day extension on a machine learning assignment due to a sudden family medical emergency."
+    },
+    {
+      "id": "P5",
+      "task_type": "Reasoning",
+      "prompt": "A store sells notebooks for $4 each, or a pack of 3 notebooks for $10. If a student needs exactly 7 notebooks, what is the minimum amount of money they must spend? Show your step-by-step reasoning."
+    },
+    {
+      "id": "P6",
+      "task_type": "Question answering",
+      "prompt": "What is the difference between supervised learning and reinforcement learning? Give one clear real-world example of each."
+    }
+  ],
+  "results": {
+    "P1": {
+      "task_type": "Explanation",
+      "prompt": "Explain how HTTPS keeps online banking safe to someone who does not work in IT. Use a simple real-world analogy and keep your answer under 120 words.",
+      "base_response": "When you use an online bank, the website uses SSL (Secure Sockets Layer) encryption to protect sensitive information like passwords and credit card numbers from being intercepted by hackers or other unauthorized users. This means that even if someone tries to access your account without your permission, they won't be able to read any of it because the data is encrypted using SSL technology. Think of this as having a strong password lock on your computer; no one can unlock it unless they know the correct code!",
+      "dpo_01_response": "HTTPS stands for Hypertext Transfer Protocol Secure, which ensures that all data transmitted between the user's browser and the website is encrypted, making it difficult for hackers to intercept or read sensitive information like passwords or credit card details. This makes online banking safer because anyone without IT experience cannot access this secure connection.",
+      "dpo_05_response": "When you use an online bank, the website uses SSL (Secure Sockets Layer) encryption to protect sensitive information like passwords and account details from being intercepted by hackers or other unauthorized users. This means that even if someone tries to access your account without your permission, they won't be able to read any of it because the data is encrypted using SSL. Think of this as having a strong password lock on your computer; no one can unlock it unless they know the correct code!"
+    },
+    "P2": {
+      "task_type": "Advice",
+      "prompt": "I am a final-year computer science student preparing for technical job interviews in 4 weeks. Give me a practical, week-by-week preparation plan.",
+      "base_response": "Here is an example of a weekly schedule that you can use to prepare for your technical job interview:\n\nWeek 1:\n- Day 1 - Introduction and overview\n- Day 2 - Problem-solving exercises (e.g., coding challenges or puzzles)\n- Day 3 - Technical questions on the topic\n\nWeek 2:\n- Day 1 - Reviewing previous topics covered during the course\n- Day 2 - Learning new concepts related to the current topic\n- Day 3 - Practice solving problems using the newly learned techniques\n\nWeek 3:\n- Day 1 - Reviewing previous topics covered during the course\n- Day 2 - Applying the knowledge gained from Week 2 to real-world scenarios\n- Day 3 - Discussing potential career paths after completing this course\n\nWeek 4:\n- Day 1 - Final review and practice tests\n- Day 2 - Networking with professionals in the field\n- Day 3 - Reflective journal entry about what was learned and how it will impact future work.\n\nRemember to prioritize self-study over studying by other students as well as",
+      "dpo_01_response": "Here is a practical and week-by-week preparation plan to help you prepare for technical job interviews:\n\nWeeks 1-2:\n1. Research the company's culture, values, and mission statement\n2. Understand the role requirements and responsibilities of the position\n3. Review industry trends and best practices related to your field\n4. Practice common interview questions such as \"Tell me about yourself\" or \"What are your strengths?\"\n5. Create an outline with key points from each section\n\nWeeks 3-4:\n1. Prepare answers to specific interview questions that align with the company's needs (e.g., explain how you would handle a difficult project)\n2. Focus on answering open-ended questions that require detailed responses (e.g., describe a time when you had to work under pressure)\n3. Revise your resume and cover letter based on feedback received during previous interviews\n4. Attend mock interviews to practice responding confidently and professionally\n\nWeeks 5-6:\n1. Review case studies or real-world examples relevant to the position\n2. Develop a strong argument supporting why you're",
+      "dpo_05_response": "Here is a practical and comprehensive week-by-week preparation plan to help you prepare for your technical job interview:\n\nWeek 1:\n- Review the company's mission statement, values, and culture\n- Understand the role of the candidate and their responsibilities within the team\n- Study the company's product or service portfolio and identify areas where they excel\n\nWeek 2:\n- Research the industry trends and technologies that are relevant to the position\n- Learn about the key competencies required for this role (e.g., problem-solving skills, communication abilities)\n- Practice answering common technical questions related to the field\n\nWeek 3:\n- Develop a strong understanding of the programming languages used by the company\n- Familiarize yourself with the development lifecycle process and how it applies to software engineering projects\n- Gain hands-on experience working on small-scale projects using popular tools like Python, Java, C++, etc.\n\nWeek 4:\n- Apply what you've learned through coding exercises and project-based learning activities\n- Participate in peer reviews and receive constructive feedback from mentors or peers\n- Attend workshops, webinars, or"
+    },
+    "P3": {
+      "task_type": "Summarisation",
+      "prompt": "Summarize the following paragraph into exactly 3 bullet points:\nCloud computing allows organizations to rent computing power, storage, and databases over the internet instead of buying and maintaining physical servers. This pay-as-you-go model reduces upfront hardware costs and lets businesses scale resources up or down within minutes as customer demand changes. However, companies must carefully manage cloud security configurations and monitor ongoing usage bills to avoid unexpected expenses.",
+      "base_response": "Cloud Computing - Allows for Renting Resources Over The Internet\n- Reduces Upfront Hardware Costs\n- Enables Businesses To Scale Resources Up Or Down Within Minutes\n- Requires Careful Management Of Security Configurations And Monitoring Usage Bills",
+      "dpo_01_response": "Cloud Computing - Allows for renting computing power, storage, and databases from a remote server network via the internet. Reduces upfront hardware costs by paying only when needed. Requires careful management of security settings and monitoring billings.\n\n- **Benefits**: Reduced upfront costs; scalable resource allocation based on demand; easy scaling options available (up or down).\n- **Challenges**: Managing security effectively and ensuring compliance with regulations like GDPR/CCPA.\n- **Monitoring & Cost Management**: Regularly reviewing billing data and adjusting plans accordingly to minimize financial risks.",
+      "dpo_05_response": "Cloud Computing - Renting Resources Over The Internet\n- Reduces Upfront Hardware Costs\n- Allows Businesses To Scale Resources Up Or Down Within Minutes\n- Requires Careful Management Of Security Configurations And Monitoring Usage Bills"
+    },
+    "P4": {
+      "task_type": "Professional writing",
+      "prompt": "Write a polite, concise email to a university professor requesting a 3-day extension on a machine learning assignment due to a sudden family medical emergency.",
+      "base_response": "Subject: Request for an Extension Due to Family Medical Emergency\n\nDear Professor [Professor's Name],\n\nI hope this message finds you well. I am writing to request an extension of the deadline for my upcoming Machine Learning Assignment (MLA) due to unforeseen circumstances that have occurred in our household.\n\nAs we all know, my parents recently had surgery and are currently recovering at home. This has caused significant disruption to their daily lives, which is why I believe it would be beneficial if we could complete the MLA within three days instead of the usual five or seven days.\n\nPlease let me know what additional time you require so that I can submit the work before the deadline expires. Thank you very much for your consideration and understanding.\n\nBest regards,\n\n[Your Full Name]\n[Your Contact Information]",
+      "dpo_01_response": "Subject: Request for an Extension - Machine Learning Assignment Due to Family Medical Emergency\n\nDear Professor [Professor's Name],\n\nI hope this message finds you well. I am writing to request an additional three days of time off from my current machine learning assignment due to unforeseen circumstances.\n\nThe deadline has been extended by one day as per the original schedule, but it is important that we complete all assignments and submit them within the allotted timeframe. The unexpected situation at home may have caused some delays or disruptions in our work, which could affect your grading process if not addressed promptly.\n\nPlease let me know when you are available so that we can discuss possible solutions together. We will be working diligently towards completing the project without compromising quality or efficiency.\n\nThank you very much for considering my request. I look forward to hearing back from you soon.\n\nBest regards,\n\n[Your Full Name]\n[Your Contact Information]",
+      "dpo_05_response": "Subject: Request for an Extension - Machine Learning Assignment Due to Family Medical Emergency\n\nDear Professor [Professor's Name],\n\nI hope this message finds you well. I am writing to request an additional three days of time off from my current machine learning assignment due to unforeseen circumstances.\n\nAs you are aware, the deadline has been extended by one day due to unforeseen events that have occurred in our lives. The original deadline was set at [insert date] but we were unable to complete all tasks within the allotted time frame without significant disruptions or delays.\n\nGiven these unexpected developments and the urgent need for completion, I kindly ask for an additional three days off from the assigned task. This will allow me ample opportunity to review and revise any necessary changes before resuming work on the project.\n\nPlease let me know if there is anything else I can assist with during this period. Thank you very much for your understanding and support.\n\nBest regards,\n\n[Your Full Name]\n[Your Contact Information]\n\nThis email demonstrates a clear and courteous approach while also providing specific details about the situation (family medical emergency) and asking for an"
+    },
+    "P5": {
+      "task_type": "Reasoning",
+      "prompt": "A store sells notebooks for $4 each, or a pack of 3 notebooks for $10. If a student needs exactly 7 notebooks, what is the minimum amount of money they must spend? Show your step-by-step reasoning.",
+      "base_response": "To determine the minimum amount of money needed to buy exactly 7 notebooks at either price, we need to consider both options and find the combination that uses fewer items.\n\n**Option 1: Buying individual notebooks**\n- Each notebook costs $4.\n- The total cost without any packs would be \\(7 \\times \\$4 = \\$28\\).\n\n**Option 2: Buying packs of 3 notebooks**\n- Each pack contains 3 notebooks.\n- The number of packs required to get 7 notebooks can be calculated as follows:\n\\[ \\text{Number of packs} = \\left\\lceil \\frac{7}{3} \\right\\rceil \\]\nwhere \\(\\left\\lceil x \\right\\rceil\\) denotes the ceiling function, which rounds up to the nearest whole number.\n\nLet's calculate this using Python code:\n\n```python\nimport math\n\n# Number of notebooks needed\nnotebooks_needed = 7\n\n# Cost per notebook\ncost_per_notebook = 4\n\n# Calculate the number of packs needed (using ceiling division)\npacks_needed = math.ceil(note",
+      "dpo_01_response": "To determine the minimum amount of money a student must spend to buy exactly 7 notebooks, we need to consider both options available at the store:\n\n1. Buying individual notebooks:\n   - Each notebook costs $4\n   - The total cost for 7 notebooks would be \\(7 \\times 4 = 28\\) dollars\n\n2. Purchasing a pack of 3 notebooks and then buying additional notebooks (if needed):\n   - First, purchase one pack of 3 notebooks for $10\n   - After purchasing this pack, you have 6 more notebooks left that can be bought individually at $4 each\n   - Total cost for these 6 notebooks would be \\(6 \\times 4 = 24\\) dollars\n\nNow let's calculate the overall minimum spending by considering all possible combinations:\n\n- Option 1: Buy 7 individual notebooks ($28)\n- Option 2: Purchase 1 pack of 3 notebooks ($10) + 5 more individual notebooks ($20), which totals $35\n- Option 3: Purchase 1 pack",
+      "dpo_05_response": "To determine the minimum amount of money needed to buy exactly 7 notebooks, we need to consider both buying individual notebooks and packs of three notebooks.\n\nFirst, let's calculate how many individual notebooks are required:\n\\[ \\text{Number of individual notebooks} = \\frac{\\text{Total number of notebooks}}{\\text{Notebook per notebook}} = \\frac{7}{4} = 1.75 \\]\nSince we can't purchase half a notebook, we'll round up to the next whole number, which means we need at least 2 notebooks (since 1.75 rounds up).\n\nNext, let's calculate how many packs of three notebooks are needed:\n\\[ \\text{Number of packs of three notebooks} = \\left\\lceil \\frac{\\text{Total number of notebooks}}{\\text{Notebook per pack}} \\right\\rceil = \\left\\lceil \\frac{7}{3} \\right\\rceil = 3 \\]\n\nNow, we add the cost of the individual notebooks and the packs of three notebooks together:\n\\[ \\text{"
+    },
+    "P6": {
+      "task_type": "Question answering",
+      "prompt": "What is the difference between supervised learning and reinforcement learning? Give one clear real-world example of each.",
+      "base_response": "Supervised Learning:\nSupervised learning involves training a model on labeled data, where the input features are known and the output labels are also known. The goal is to learn a mapping from inputs to outputs that can be used for prediction or classification tasks.\n\nReal-World Example: \nA common use case in machine learning is image recognition. In this scenario, we have images (input) and corresponding labels (output). A trained model can recognize objects within an image by identifying patterns and relationships between pixels. For instance, if you were given an image of a cat, your computer could identify it as such based on its shape, color, and other visual characteristics.\n\nReinforcement Learning:\nReinforcement learning focuses on decision-making processes with rewards and punishments associated with actions taken by agents. It aims to optimize policies over time through trial-and-error interactions with environments.\n\nReal-World Example: \nConsider a game like \"Haxx\" which simulates various scenarios involving different characters interacting with obstacles. Each character has their own set of behaviors defined by predefined rules. As players interact with these characters, they",
+      "dpo_01_response": "Supervised Learning and Reinforcement Learning are two different types of machine learning algorithms used for various tasks. Here's a detailed explanation:\n\n**Supervised Learning:** In supervised learning, we have labeled data where the target variable (the desired output) has been provided to us along with some features or parameters that can be learned from it.\n\nExample:\nImagine you're trying to predict whether someone will buy a product based on their age, gender, income level, etc. You collect this information in a dataset called \"Age vs Product Purchase\" which includes both the actual purchase decisions made by individuals and the demographic characteristics they possess. Using statistical methods like regression analysis, classification techniques such as logistic regression, or clustering algorithms, you train your model to learn patterns and relationships within this dataset so that future predictions about individual purchases become more accurate.\n\n**Reinforcement Learning:** On the other hand, reinforcement learning involves an agent interacting with its environment through trial-and-error processes guided by rewards received during these interactions. The goal here is not just to make correct predictions but also to maximize cumulative reward over time.\n\nA classic example illustrating",
+      "dpo_05_response": "Supervised Learning:\nSupervised learning involves training a model on labeled data, where the input features are known and the output labels are also known. The goal is to learn a mapping from inputs to outputs that can be used for prediction or classification tasks.\n\nReal-World Example: Image Classification\nImage classification is an application of supervised learning in which a computer program learns to classify images into different categories based on their content. For instance, if you have a dataset of 1000 images of cats and dogs, your image classifier could learn to identify whether an image contains a cat or a dog by analyzing its appearance and behavior characteristics. This type of task often requires extensive labeling with both positive (cat) and negative (dog) examples, as well as additional validation steps such as testing accuracy against unseen data sets.\n\nReinforcement Learning:\nReinforcement learning focuses on decision-making processes involving rewards and punishments through trial-and-error interactions with environments. It differs significantly from traditional supervised learning methods because it does not rely solely on predefined rules but rather adapts strategies over time based on feedback received during actions taken"
+    }
+  },
+  "logs_beta_01": [
+    {
+      "loss": 0.6918,
+      "grad_norm": 34.23661804199219,
+      "learning_rate": 2.5e-05,
+      "rewards/chosen": -0.0029431749135255814,
+      "rewards/rejected": -0.005759005900472403,
+      "rewards/accuracies": 0.2874999940395355,
+      "rewards/margins": 0.0028158307541161776,
+      "logps/chosen": -136.37060546875,
+      "logps/rejected": -148.7977752685547,
+      "logits/chosen": -1.5832847356796265,
+      "logits/rejected": -1.4686940908432007,
+      "epoch": 0.1,
+      "step": 10
+    },
+    {
+      "loss": 0.6842,
+      "grad_norm": 42.173336029052734,
+      "learning_rate": 4.962019382530521e-05,
+      "rewards/chosen": -0.02135983109474182,
+      "rewards/rejected": -0.04379991441965103,
+      "rewards/accuracies": 0.612500011920929,
+      "rewards/margins": 0.02244008518755436,
+      "logps/chosen": -112.7721939086914,
+      "logps/rejected": -132.1968231201172,
+      "logits/chosen": -1.3810460567474365,
+      "logits/rejected": -1.429097056388855,
+      "epoch": 0.2,
+      "step": 20
+    },
+    {
+      "loss": 0.684,
+      "grad_norm": 44.647972106933594,
+      "learning_rate": 4.665063509461097e-05,
+      "rewards/chosen": -0.019556859508156776,
+      "rewards/rejected": -0.06803924590349197,
+      "rewards/accuracies": 0.5375000238418579,
+      "rewards/margins": 0.04848238080739975,
+      "logps/chosen": -115.79705810546875,
+      "logps/rejected": -123.62300872802734,
+      "logits/chosen": -1.313692331314087,
+      "logits/rejected": -1.2459008693695068,
+      "epoch": 0.3,
+      "step": 30
+    },
+    {
+      "loss": 0.7128,
+      "grad_norm": 45.11152267456055,
+      "learning_rate": 4.1069690242163484e-05,
+      "rewards/chosen": -0.08094994723796844,
+      "rewards/rejected": -0.11063659191131592,
+      "rewards/accuracies": 0.512499988079071,
+      "rewards/margins": 0.029686635360121727,
+      "logps/chosen": -116.73612976074219,
+      "logps/rejected": -124.26927185058594,
+      "logits/chosen": -1.6901557445526123,
+      "logits/rejected": -1.4078857898712158,
+      "epoch": 0.4,
+      "step": 40
+    },
+    {
+      "loss": 0.6429,
+      "grad_norm": 48.72039031982422,
+      "learning_rate": 3.355050358314172e-05,
+      "rewards/chosen": -0.13331499695777893,
+      "rewards/rejected": -0.3386470377445221,
+      "rewards/accuracies": 0.6625000238418579,
+      "rewards/margins": 0.20533199608325958,
+      "logps/chosen": -127.9935073852539,
+      "logps/rejected": -160.31365966796875,
+      "logits/chosen": -1.6135374307632446,
+      "logits/rejected": -1.425990343093872,
+      "epoch": 0.5,
+      "step": 50
+    },
+    {
+      "loss": 0.6234,
+      "grad_norm": 32.895938873291016,
+      "learning_rate": 2.5e-05,
+      "rewards/chosen": -0.13330931961536407,
+      "rewards/rejected": -0.3379689157009125,
+      "rewards/accuracies": 0.7124999761581421,
+      "rewards/margins": 0.2046596109867096,
+      "logps/chosen": -148.56631469726562,
+      "logps/rejected": -140.7735595703125,
+      "logits/chosen": -1.672174096107483,
+      "logits/rejected": -1.6172535419464111,
+      "epoch": 0.6,
+      "step": 60
+    },
+    {
+      "loss": 0.6332,
+      "grad_norm": 39.546016693115234,
+      "learning_rate": 1.6449496416858284e-05,
+      "rewards/chosen": -0.011997632682323456,
+      "rewards/rejected": -0.22944512963294983,
+      "rewards/accuracies": 0.6499999761581421,
+      "rewards/margins": 0.21744748950004578,
+      "logps/chosen": -122.88359069824219,
+      "logps/rejected": -135.35702514648438,
+      "logits/chosen": -1.8508055210113525,
+      "logits/rejected": -1.7217029333114624,
+      "epoch": 0.7,
+      "step": 70
+    },
+    {
+      "loss": 0.6267,
+      "grad_norm": 40.03781509399414,
+      "learning_rate": 8.930309757836517e-06,
+      "rewards/chosen": -0.1732831746339798,
+      "rewards/rejected": -0.4158051013946533,
+      "rewards/accuracies": 0.6875,
+      "rewards/margins": 0.2425219714641571,
+      "logps/chosen": -140.9086151123047,
+      "logps/rejected": -151.6978302001953,
+      "logits/chosen": -1.7313791513442993,
+      "logits/rejected": -1.536137342453003,
+      "epoch": 0.8,
+      "step": 80
+    },
+    {
+      "loss": 0.6133,
+      "grad_norm": 39.4201545715332,
+      "learning_rate": 3.3493649053890326e-06,
+      "rewards/chosen": -0.15311917662620544,
+      "rewards/rejected": -0.439863920211792,
+      "rewards/accuracies": 0.6499999761581421,
+      "rewards/margins": 0.28674477338790894,
+      "logps/chosen": -126.16835021972656,
+      "logps/rejected": -157.90121459960938,
+      "logits/chosen": -1.464394211769104,
+      "logits/rejected": -1.494642972946167,
+      "epoch": 0.9,
+      "step": 90
+    },
+    {
+      "loss": 0.6539,
+      "grad_norm": 37.43098449707031,
+      "learning_rate": 3.7980617469479953e-07,
+      "rewards/chosen": -0.22361476719379425,
+      "rewards/rejected": -0.43316879868507385,
+      "rewards/accuracies": 0.574999988079071,
+      "rewards/margins": 0.2095540314912796,
+      "logps/chosen": -135.54872131347656,
+      "logps/rejected": -149.87203979492188,
+      "logits/chosen": -1.8094861507415771,
+      "logits/rejected": -1.7855987548828125,
+      "epoch": 1.0,
+      "step": 100
+    }
+  ],
+  "logs_beta_05": [
+    {
+      "loss": 0.6921,
+      "grad_norm": 167.81581115722656,
+      "learning_rate": 1.5e-05,
+      "rewards/chosen": 0.0024893521331250668,
+      "rewards/rejected": 0.00036792753962799907,
+      "rewards/accuracies": 0.16249999403953552,
+      "rewards/margins": 0.0021214247681200504,
+      "logps/chosen": -136.33619689941406,
+      "logps/rejected": -148.73944091796875,
+      "logits/chosen": -1.5822505950927734,
+      "logits/rejected": -1.4679521322250366,
+      "epoch": 0.1,
+      "step": 10
+    },
+    {
+      "loss": 0.6813,
+      "grad_norm": 213.97959899902344,
+      "learning_rate": 4.9863047384206835e-05,
+      "rewards/chosen": 0.00989844836294651,
+      "rewards/rejected": -0.03877731412649155,
+      "rewards/accuracies": 0.612500011920929,
+      "rewards/margins": 0.048675764352083206,
+      "logps/chosen": -112.5387954711914,
+      "logps/rejected": -131.83636474609375,
+      "logits/chosen": -1.3863496780395508,
+      "logits/rejected": -1.4345749616622925,
+      "epoch": 0.2,
+      "step": 20
+    },
+    {
+      "loss": 0.6894,
+      "grad_norm": 187.99191284179688,
+      "learning_rate": 4.7469851157479177e-05,
+      "rewards/chosen": 0.1272650957107544,
+      "rewards/rejected": -0.052428700029850006,
+      "rewards/accuracies": 0.550000011920929,
+      "rewards/margins": 0.1796937882900238,
+      "logps/chosen": -115.34696197509766,
+      "logps/rejected": -123.0474853515625,
+      "logits/chosen": -1.328935980796814,
+      "logits/rejected": -1.2593786716461182,
+      "epoch": 0.3,
+      "step": 30
+    },
+    {
+      "loss": 0.7932,
+      "grad_norm": 258.0805969238281,
+      "learning_rate": 4.2366459261474933e-05,
+      "rewards/chosen": 0.02107543870806694,
+      "rewards/rejected": -0.12704260647296906,
+      "rewards/accuracies": 0.5249999761581421,
+      "rewards/margins": 0.1481180489063263,
+      "logps/chosen": -115.8844985961914,
+      "logps/rejected": -123.4169921875,
+      "logits/chosen": -1.6884124279022217,
+      "logits/rejected": -1.4116575717926025,
+      "epoch": 0.4,
+      "step": 40
+    },
+    {
+      "loss": 0.7266,
+      "grad_norm": 206.32249450683594,
+      "learning_rate": 3.516841607689501e-05,
+      "rewards/chosen": -0.5440913438796997,
+      "rewards/rejected": -1.0143615007400513,
+      "rewards/accuracies": 0.6000000238418579,
+      "rewards/margins": 0.4702700972557068,
+      "logps/chosen": -127.74851989746094,
+      "logps/rejected": -158.9559326171875,
+      "logits/chosen": -1.5857880115509033,
+      "logits/rejected": -1.4019733667373657,
+      "epoch": 0.5,
+      "step": 50
+    },
+    {
+      "loss": 0.5371,
+      "grad_norm": 119.26453399658203,
+      "learning_rate": 2.674391184360313e-05,
+      "rewards/chosen": -0.3973386883735657,
+      "rewards/rejected": -1.1207815408706665,
+      "rewards/accuracies": 0.737500011920929,
+      "rewards/margins": 0.7234429121017456,
+      "logps/chosen": -148.0279083251953,
+      "logps/rejected": -139.6354217529297,
+      "logits/chosen": -1.6350319385528564,
+      "logits/rejected": -1.5755798816680908,
+      "epoch": 0.6,
+      "step": 60
+    },
+    {
+      "loss": 0.7466,
+      "grad_norm": 182.8961944580078,
+      "learning_rate": 1.8109066104575023e-05,
+      "rewards/chosen": -0.013461542315781116,
+      "rewards/rejected": -0.4621250033378601,
+      "rewards/accuracies": 0.612500011920929,
+      "rewards/margins": 0.4486634135246277,
+      "logps/chosen": -122.79054260253906,
+      "logps/rejected": -133.98684692382812,
+      "logits/chosen": -1.7906105518341064,
+      "logits/rejected": -1.6776180267333984,
+      "epoch": 0.7,
+      "step": 70
+    },
+    {
+      "loss": 0.6639,
+      "grad_norm": 140.26499938964844,
+      "learning_rate": 1.0305368692688174e-05,
+      "rewards/chosen": -0.4232880175113678,
+      "rewards/rejected": -1.0450809001922607,
+      "rewards/accuracies": 0.6625000238418579,
+      "rewards/margins": 0.6217929124832153,
+      "logps/chosen": -140.02236938476562,
+      "logps/rejected": -149.62991333007812,
+      "logits/chosen": -1.6913163661956787,
+      "logits/rejected": -1.483603596687317,
+      "epoch": 0.8,
+      "step": 80
+    },
+    {
+      "loss": 0.6511,
+      "grad_norm": 146.64212036132812,
+      "learning_rate": 4.274060686123959e-06,
+      "rewards/chosen": -0.4065977931022644,
+      "rewards/rejected": -1.0231925249099731,
+      "rewards/accuracies": 0.6499999761581421,
+      "rewards/margins": 0.616594672203064,
+      "logps/chosen": -125.45035552978516,
+      "logps/rejected": -155.54896545410156,
+      "logits/chosen": -1.3780409097671509,
+      "logits/rejected": -1.416717290878296,
+      "epoch": 0.9,
+      "step": 90
+    },
+    {
+      "loss": 0.6273,
+      "grad_norm": 132.8929443359375,
+      "learning_rate": 7.426068431000882e-07,
+      "rewards/chosen": -0.4824390411376953,
+      "rewards/rejected": -1.1578948497772217,
+      "rewards/accuracies": 0.6625000238418579,
+      "rewards/margins": 0.6754558086395264,
+      "logps/chosen": -134.27743530273438,
+      "logps/rejected": -147.85614013671875,
+      "logits/chosen": -1.7357553243637085,
+      "logits/rejected": -1.6958093643188477,
+      "epoch": 1.0,
+      "step": 100
+    }
+  ],
+  "scores": [
+    {
+      "Prompt": "P1 (Explanation)",
+      "Model": "Base",
+      "Helpfulness": 4,
+      "Relevance": 5,
+      "Clarity": 4,
+      "Instruction_Following": 5,
+      "Winner_Note": "Includes analogy & <120 words"
+    },
+    {
+      "Prompt": "P1 (Explanation)",
+      "Model": "DPO (b=0.1)",
+      "Helpfulness": 3,
+      "Relevance": 4,
+      "Clarity": 4,
+      "Instruction_Following": 3,
+      "Winner_Note": "Dropped real-world analogy"
+    },
+    {
+      "Prompt": "P1 (Explanation)",
+      "Model": "DPO (b=0.5)",
+      "Helpfulness": 4,
+      "Relevance": 5,
+      "Clarity": 5,
+      "Instruction_Following": 5,
+      "Winner_Note": "Best: clear + analogy + <120 words"
+    },
+    {
+      "Prompt": "P2 (Advice)",
+      "Model": "Base",
+      "Helpfulness": 2,
+      "Relevance": 3,
+      "Clarity": 3,
+      "Instruction_Following": 3,
+      "Winner_Note": "Generic filler, truncated mid-sentence"
+    },
+    {
+      "Prompt": "P2 (Advice)",
+      "Model": "DPO (b=0.1)",
+      "Helpfulness": 3,
+      "Relevance": 3,
+      "Clarity": 4,
+      "Instruction_Following": 2,
+      "Winner_Note": "Violated 4-week limit (added Weeks 5-6)"
+    },
+    {
+      "Prompt": "P2 (Advice)",
+      "Model": "DPO (b=0.5)",
+      "Helpfulness": 4,
+      "Relevance": 5,
+      "Clarity": 5,
+      "Instruction_Following": 4,
+      "Winner_Note": "Best: 4-week CS coding/SDLC plan"
+    },
+    {
+      "Prompt": "P3 (Summary)",
+      "Model": "Base",
+      "Helpfulness": 4,
+      "Relevance": 5,
+      "Clarity": 3,
+      "Instruction_Following": 4,
+      "Winner_Note": "Faithful 3 bullets + extra header line"
+    },
+    {
+      "Prompt": "P3 (Summary)",
+      "Model": "DPO (b=0.1)",
+      "Helpfulness": 3,
+      "Relevance": 3,
+      "Clarity": 4,
+      "Instruction_Following": 2,
+      "Winner_Note": "Hallucinated GDPR/CCPA not in text"
+    },
+    {
+      "Prompt": "P3 (Summary)",
+      "Model": "DPO (b=0.5)",
+      "Helpfulness": 4,
+      "Relevance": 5,
+      "Clarity": 4,
+      "Instruction_Following": 4,
+      "Winner_Note": "Best: faithful to text, cleaner phrasing"
+    },
+    {
+      "Prompt": "P4 (Prof. Email)",
+      "Model": "Base",
+      "Helpfulness": 3,
+      "Relevance": 4,
+      "Clarity": 4,
+      "Instruction_Following": 3,
+      "Winner_Note": "Confused '3 days instead of 5 or 7'"
+    },
+    {
+      "Prompt": "P4 (Prof. Email)",
+      "Model": "DPO (b=0.1)",
+      "Helpfulness": 3,
+      "Relevance": 4,
+      "Clarity": 4,
+      "Instruction_Following": 3,
+      "Winner_Note": "Polite tone, slightly wordy"
+    },
+    {
+      "Prompt": "P4 (Prof. Email)",
+      "Model": "DPO (b=0.5)",
+      "Helpfulness": 3,
+      "Relevance": 4,
+      "Clarity": 4,
+      "Instruction_Following": 3,
+      "Winner_Note": "Tie: courteous tone, adds meta-commentary"
+    },
+    {
+      "Prompt": "P5 (Reasoning)",
+      "Model": "Base",
+      "Helpfulness": 2,
+      "Relevance": 4,
+      "Clarity": 3,
+      "Instruction_Following": 2,
+      "Winner_Note": "Wrote unfinished Python, wrong ceiling math"
+    },
+    {
+      "Prompt": "P5 (Reasoning)",
+      "Model": "DPO (b=0.1)",
+      "Helpfulness": 2,
+      "Relevance": 4,
+      "Clarity": 3,
+      "Instruction_Following": 2,
+      "Winner_Note": "Better prose structure, arithmetic error"
+    },
+    {
+      "Prompt": "P5 (Reasoning)",
+      "Model": "DPO (b=0.5)",
+      "Helpfulness": 2,
+      "Relevance": 4,
+      "Clarity": 3,
+      "Instruction_Following": 2,
+      "Winner_Note": "Tie: 0.5B parameter limit on multi-step math"
+    },
+    {
+      "Prompt": "P6 (Q&A)",
+      "Model": "Base",
+      "Helpfulness": 3,
+      "Relevance": 4,
+      "Clarity": 4,
+      "Instruction_Following": 3,
+      "Winner_Note": "Hallucinated fake game 'Haxx' for RL"
+    },
+    {
+      "Prompt": "P6 (Q&A)",
+      "Model": "DPO (b=0.1)",
+      "Helpfulness": 4,
+      "Relevance": 5,
+      "Clarity": 4,
+      "Instruction_Following": 3,
+      "Winner_Note": "Rich examples, cut off before RL example"
+    },
+    {
+      "Prompt": "P6 (Q&A)",
+      "Model": "DPO (b=0.5)",
+      "Helpfulness": 4,
+      "Relevance": 5,
+      "Clarity": 5,
+      "Instruction_Following": 4,
+      "Winner_Note": "Best: accurate definitions, no fake game"
+    }
+  ]
+}

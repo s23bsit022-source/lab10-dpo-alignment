@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 10: DPO Alignment Explorer</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
+    .container { max-width: 1200px; margin: auto; }
+    h1 { color: #38bdf8; margin-bottom: 4px; }
+    .sub { color: #94a3b8; margin-bottom: 24px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; }
+    .card h3 { margin: 0 0 8px; font-size: 14px; color: #94a3b8; }
+    .card .val { font-size: 26px; font-weight: 700; color: #38bdf8; }
+    select { width: 100%; padding: 10px; border-radius: 8px; background: #1e293b; color: #fff; border: 1px solid #475569; font-size: 15px; margin-bottom: 16px; }
+    .prompt-box { background: #1e293b; border-left: 4px solid #38bdf8; padding: 14px; border-radius: 6px; margin-bottom: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .resp-card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; white-space: pre-wrap; line-height: 1.5; font-size: 14px; }
+    .resp-card h4 { margin-top: 0; color: #7dd3fc; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+    .badge { background: #0284c7; color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 999px; float: right; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Lab 10: DPO Alignment Experiment</h1>
+    <div class="sub" id="meta">Loading experiment data from Python serverless API...</div>
+    <div class="cards">
+      <div class="card"><h3>Base Model (Qwen2.5-0.5B)</h3><div class="val">14.00 / 20</div></div>
+      <div class="card"><h3>DPO Aligned (Beta = 0.1)</h3><div class="val">13.17 / 20</div></div>
+      <div class="card"><h3>DPO Aligned (Beta = 0.5)</h3><div class="val" style="color:#4ade80">16.17 / 20 ★</div></div>
+    </div>
+    <select id="promptSelect"></select>
+    <div class="prompt-box" id="promptText"></div>
+    <div class="grid-3">
+      <div class="resp-card"><h4>Base Model</h4><div id="baseOut"></div></div>
+      <div class="resp-card"><h4>DPO (Beta = 0.1)</h4><div id="dpo01Out"></div></div>
+      <div class="resp-card"><h4>DPO (Beta = 0.5) <span class="badge">Winner</span></h4><div id="dpo05Out"></div></div>
+    </div>
+  </div>
+  <script>
+    let expData = null;
+    fetch("/api/data").then(r => r.json()).then(data => {
+      expData = data;
+      document.getElementById("meta").textContent = `${data.meta.model} | ${data.meta.dataset} | ${data.meta.student_program}`;
+      const sel = document.getElementById("promptSelect");
+      data.prompts.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = `${p.id} — ${p.task_type}`;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener("change", () => renderPrompt(sel.value));
+      renderPrompt(data.prompts[0].id);
+    });
+    function renderPrompt(pid) {
+      const r = expData.results[pid];
+      document.getElementById("promptText").innerHTML = `<strong>Prompt (${r.task_type}):</strong> ${r.prompt}`;
+      document.getElementById("baseOut").textContent = r.base_response;
+      document.getElementById("dpo01Out").textContent = r.dpo_01_response;
+      document.getElementById("dpo05Out").textContent = r.dpo_05_response;
+    }
+  </script>
+</body>
+</html>
